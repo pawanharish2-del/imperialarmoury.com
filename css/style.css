@@ -6328,12 +6328,24 @@ img {
         r: 6 !important;
     }
 
+    .dsr-tech-diagram-container {
+        margin-bottom: 16px !important;
+        padding-bottom: 8px !important;
+        overflow: visible !important;
+    }
+
     .dsr-diagram-footnote {
-        font-size: 0.8rem !important;
-        color: #777777 !important;
-        margin-top: 0.5rem !important;
+        font-family: var(--font-body);
+        font-size: 0.99rem;
+        color: #4A4A4A;
+        font-weight: 400;
+        font-style: normal;
+        line-height: 1.5;
+        margin: 0.75rem auto 3.1rem auto;
         text-align: center;
-        line-height: 1.4;
+        overflow: visible;
+        position: relative;
+        z-index: 2;
     }
 
     /* Mosaic Photo Gallery on Mobile */
@@ -6690,4 +6702,34 @@ img {
     display: block !important;
     margin-left: 2rem !important;
     max-width: none !important;
+}
+
+.dsr-tech-diagram-container,
+#viper-diagram-container {
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    -webkit-overflow-scrolling: touch !important;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.03);
+    margin: 1rem auto 0.75rem auto !important;
+    padding-bottom: 0.5rem;
+}
+
+.dsr-diagram-footnote {
+    display: block !important;
+    font-size: 0.99rem !important;
+    color: #4A4A4A !important;
+    margin: 0.5rem auto 1rem auto !important;
+    padding-top: 4px !important;
+    padding-bottom: 2px !important;
+    text-align: center !important;
+    line-height: 1.55 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    clip-path: none !important;
+    transform: none !important;
+    position: static !important;
+        font-weight: 400 !important;
 }
