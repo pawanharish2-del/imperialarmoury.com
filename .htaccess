@@ -10,79 +10,67 @@ DirectoryIndex index.html index.php
     RewriteEngine On
     RewriteBase /
 
-    # Ensure HTTPS (optional/recommended for live sites)
+    # ------------------------------------------------------------------
+    # 301 Redirects: Legacy .html Files -> Live WordPress Canonical URLs
+    # (Evaluated before HTTPS/non-www catch-all for single-hop redirects)
+    # ------------------------------------------------------------------
+    RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+    RewriteRule ^index\.html$ https://imperialarmoury.com/ [R=301,L]
+
+    RewriteCond %{THE_REQUEST} \s/+about(-us)?\.html[\s?] [NC]
+    RewriteRule ^about(-us)?\.html$ https://imperialarmoury.com/about-imperial-armoury/ [R=301,L]
+
+    RewriteCond %{THE_REQUEST} \s/+about-imperial-armoury\.html[\s?] [NC]
+    RewriteRule ^about-imperial-armoury\.html$ https://imperialarmoury.com/about-imperial-armoury/ [R=301,L]
+
+    RewriteCond %{THE_REQUEST} \s/+contact(-us)?\.html[\s?] [NC]
+    RewriteRule ^contact(-us)?\.html$ https://imperialarmoury.com/contact-us/ [R=301,L]
+
+    RewriteCond %{THE_REQUEST} \s/+ammunition\.html[\s?] [NC]
+    RewriteRule ^ammunition\.html$ https://imperialarmoury.com/ammunition/ [R=301,L]
+
+    RewriteCond %{THE_REQUEST} \s/+dsr-1\.html[\s?] [NC]
+    RewriteRule ^dsr-1\.html$ https://imperialarmoury.com/weapon/dsr-1-sniper-rifle/ [R=301,L]
+
+    RewriteCond %{THE_REQUEST} \s/+viper\.html[\s?] [NC]
+    RewriteRule ^viper\.html$ https://imperialarmoury.com/weapon/viper-small-arm/ [R=301,L]
+
+    RewriteCond %{THE_REQUEST} \s/+weapons?\.html[\s?] [NC]
+    RewriteRule ^weapons?\.html$ https://imperialarmoury.com/weapon/ [R=301,L]
+
+    RewriteCond %{THE_REQUEST} \s/+(.+)/index\.html[\s?] [NC]
+    RewriteRule ^(.+)/index\.html$ https://imperialarmoury.com/$1/ [R=301,L]
+
+    # ------------------------------------------------------------------
+    # 301 Redirects: Obsolete Alias Routes -> Live WordPress Canonical URLs
+    # ------------------------------------------------------------------
+    RewriteRule ^about/?$ https://imperialarmoury.com/about-imperial-armoury/ [R=301,L,NC]
+    RewriteRule ^about-us/?$ https://imperialarmoury.com/about-imperial-armoury/ [R=301,L,NC]
+    RewriteRule ^contact/?$ https://imperialarmoury.com/contact-us/ [R=301,L,NC]
+    RewriteRule ^dsr-1/?$ https://imperialarmoury.com/weapon/dsr-1-sniper-rifle/ [R=301,L,NC]
+    RewriteRule ^modern-dsr-1/?$ https://imperialarmoury.com/weapon/dsr-1-sniper-rifle/ [R=301,L,NC]
+    RewriteRule ^weapon/dsr-1/?$ https://imperialarmoury.com/weapon/dsr-1-sniper-rifle/ [R=301,L,NC]
+    RewriteRule ^weapon/modern-dsr-1/?$ https://imperialarmoury.com/weapon/dsr-1-sniper-rifle/ [R=301,L,NC]
+    RewriteRule ^viper/?$ https://imperialarmoury.com/weapon/viper-small-arm/ [R=301,L,NC]
+    RewriteRule ^viper-small-arm/?$ https://imperialarmoury.com/weapon/viper-small-arm/ [R=301,L,NC]
+    RewriteRule ^weapon/viper/?$ https://imperialarmoury.com/weapon/viper-small-arm/ [R=301,L,NC]
+    RewriteRule ^weapons/?$ https://imperialarmoury.com/weapon/ [R=301,L,NC]
+
+    # ------------------------------------------------------------------
+    # Single-Hop HTTPS & Non-WWW Canonicalization
+    # ------------------------------------------------------------------
     RewriteCond %{HTTPS} off
-    RewriteCond %{HTTP_HOST} ^imperialarmoury\.com [NC]
-    RewriteRule ^(.*)$ https://imperialarmoury.com/$1 [L,R=301]
+    RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+    RewriteRule ^ https://imperialarmoury.com%{REQUEST_URI} [R=301,L]
+
+    RewriteCond %{HTTP_HOST} ^www\. [NC]
+    RewriteRule ^ https://imperialarmoury.com%{REQUEST_URI} [R=301,L]
 
     # ------------------------------------------------------------------
-    # 301 Redirects: Strip .html extension from direct URL requests
+    # Enforce Trailing Slash on Canonical Directories
     # ------------------------------------------------------------------
-    # Redirect /index.html to /
-    RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
-    RewriteRule ^index\.html$ / [R=301,L]
-
-    # Redirect specific legacy .html files to their canonical clean slugs
-    RewriteCond %{THE_REQUEST} \s/contact(-us)?\.html[\s?] [NC]
-    RewriteRule ^contact(-us)?\.html$ /contact-us/ [R=301,L]
-
-    RewriteCond %{THE_REQUEST} \s/about(-us)?\.html[\s?] [NC]
-    RewriteRule ^about(-us)?\.html$ /about-us/ [R=301,L]
-
-    RewriteCond %{THE_REQUEST} \s/about-imperial-armoury\.html[\s?] [NC]
-    RewriteRule ^about-imperial-armoury\.html$ /about-imperial-armoury/ [R=301,L]
-
-    RewriteCond %{THE_REQUEST} \s/ammunition\.html[\s?] [NC]
-    RewriteRule ^ammunition\.html$ /ammunition/ [R=301,L]
-
-    RewriteCond %{THE_REQUEST} \s/viper\.html[\s?] [NC]
-    RewriteRule ^viper\.html$ /viper/ [R=301,L]
-
-    RewriteCond %{THE_REQUEST} \s/dsr-1\.html[\s?] [NC]
-    RewriteRule ^dsr-1\.html$ /dsr-1/ [R=301,L]
-
-    # Generic redirect for any other .html request (except 404)
-    RewriteCond %{THE_REQUEST} \s/+(.+)\.html[\s?] [NC]
-    RewriteCond %{REQUEST_URI} !^/404\.html$
-    RewriteRule ^(.+)\.html$ /$1/ [R=301,L]
-
-    # ------------------------------------------------------------------
-    # Clean URL Slugs & Aliases (Internal Rewrites to directory index.html)
-    # ------------------------------------------------------------------
-
-    # Contact Page Aliases
-    RewriteRule ^contact-us/?$ contact-us/index.html [L,NC]
-    RewriteRule ^contact/?$ contact-us/index.html [L,NC]
-
-    # About Page Aliases (WHO WE ARE)
-    RewriteRule ^about-imperial-armoury/?$ about-imperial-armoury/index.html [L,NC]
-    RewriteRule ^about-us/?$ about-us/index.html [L,NC]
-    RewriteRule ^about/?$ about-us/index.html [L,NC]
-
-    # Ammunition Page Aliases
-    RewriteRule ^ammunition/?$ ammunition/index.html [L,NC]
-
-    # Weapon Slugs (VIPER & DSR-1)
-    RewriteRule ^weapon/viper-small-arm/?$ weapon/viper-small-arm/index.html [L,NC]
-    RewriteRule ^weapon/viper/?$ weapon/viper/index.html [L,NC]
-    RewriteRule ^weapon/modern-dsr-1/?$ weapon/modern-dsr-1/index.html [L,NC]
-    RewriteRule ^weapon/dsr-1/?$ weapon/dsr-1/index.html [L,NC]
-    RewriteRule ^weapon/?$ weapon/index.html [L,NC]
-    RewriteRule ^weapons/?$ weapons/index.html [L,NC]
-
-    # Direct model slugs
-    RewriteRule ^viper-small-arm/?$ viper/index.html [L,NC]
-    RewriteRule ^viper/?$ viper/index.html [L,NC]
-    RewriteRule ^modern-dsr-1/?$ dsr-1/index.html [L,NC]
-    RewriteRule ^dsr-1/?$ dsr-1/index.html [L,NC]
-
-    # ------------------------------------------------------------------
-    # Clean URLs fallback: map /page to /page.html if requested directly
-    # ------------------------------------------------------------------
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{DOCUMENT_ROOT}/$1.html -f
-    RewriteRule ^([^/]+)/?$ $1.html [L]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^(.+[^/])$ https://imperialarmoury.com/$1/ [R=301,L]
 
 </IfModule>
 
