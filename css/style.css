@@ -6733,3 +6733,52 @@ img {
     position: static !important;
         font-weight: 400 !important;
 }
+
+/* Mobile-only fix for About Us "WHO WE ARE" image + text section */
+@media (max-width: 768px) {
+    .who-we-are-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
+    }
+
+    .who-we-are-img-col {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .who-we-are-img-col .pdf-img {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        object-fit: contain !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .who-we-are-text-col {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+/* Mobile-only fix for Ammunition hero heading single-line fit */
+@media (max-width: 768px) {
+    .ammo-hero-title {
+        font-size: clamp(1.55rem, 7.2vw, 2.5rem) !important;
+        letter-spacing: 1.5px !important;
+        white-space: nowrap !important;
+        margin-right: 0 !important;
+        margin-left: 0 !important;
+        text-align: center !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .ammo-hero-title {
+        font-size: clamp(1.35rem, 6.8vw, 1.85rem) !important;
+        letter-spacing: 1px !important;
+    }
+}
